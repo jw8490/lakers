@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Concept Lakers portal for Shop Share Anywhere featuring tickets, gear, merchandise, and third-party market links." />
+  <title>Lakers Portal • Shop Share Anywhere</title>
+
+  <script>
+    tailwind = {
+      config: {
+        theme: {
+          extend: {
+            colors: {
+              lakers: {
+                purple: '#552583',
+                gold: '#FDB927',
+                ink: '#0f0520',
+                panel: '#1f1633'
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif']
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --purple: #552583;
+      --gold: #FDB927;
+      --ink: #0f0520;
+      --panel: #1f1633;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, system-ui, sans-serif; }
+    .display { font-family: "Space Grotesk", Inter, system-ui, sans-serif; }
+    .gold-text {
+      background: linear-gradient(90deg, #FDB927, #ffd76a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .card { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+    .toast { animation: toastIn .22s ease forwards; }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-[#0f0520] text-white">
+  <nav class="sticky top-0 z-50 border-b border-white/10 bg-[#0f0520]/95 backdrop-blur-xl">
+    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-6">
+      <a href="#top" class="flex items-center gap-3" aria-label="Shop Share Anywhere Lakers Portal home">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#552583]">
+          <i class="fa-solid fa-basketball text-2xl text-[#FDB927]"></i>
+        </div>
+        <div>
+          <div class="text-xl font-bold tracking-tight md:text-2xl">Shop Share <span class="text-[#FDB927]">Anywhere</span></div>
+          <div class="text-[10px] uppercase tracking-[.22em] text-white/45">Lakers Portal Concept</div>
+        </div>
+      </a>
+
+      <div class="hidden flex-1 px-8 md:block">
+        <label class="relative mx-auto block max-w-md">
+          <span class="sr-only">Search portal</span>
+          <input id="globalSearch" type="search" placeholder="Search gear and merchandise..." class="w-full rounded-full border border-white/10 bg-white/5 py-3 pl-11 pr-4 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#FDB927]/60" />
+          <i class="fa-solid fa-search absolute left-4 top-3.5 text-white/35"></i>
+        </label>
+      </div>
+
+      <button id="cartButton" class="relative flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10" aria-label="Open cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cartCount" class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FDB927] px-1 text-[10px] font-bold text-[#0f0520]">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 md:grid-cols-12 md:px-6 md:py-14">
+      <div class="md:col-span-7">
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm">
+          <i class="fa-solid fa-wand-magic-sparkles text-[#FDB927]"></i>
+          <span class="font-semibold">SSA CURATED EXPERIENCE</span>
+        </div>
+        <h1 class="display text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl">
+          Game Day Ready.<br /><span class="gold-text">One Portal. Every Fan Moment.</span>
+        </h1>
+        <p class="mt-5 max-w-xl text-lg leading-8 text-white/65 md:text-xl">Discover Lakers tickets, apparel, collectibles, and eligible third-party prediction-market links in one streamlined experience.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#gear" class="rounded-full bg-[#FDB927] px-7 py-4 font-bold text-[#0f0520] transition hover:bg-amber-300">Shop Gear</a>
+          <a href="#tickets" class="rounded-full border border-white/20 bg-white/5 px-7 py-4 font-bold transition hover:bg-white/10">Browse Tickets</a>
+        </div>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#552583] to-[#1a0f2e] p-8 shadow-2xl">
+          <div class="absolute right-5 top-5 rounded-full border border-white/10 bg-black/30 px-3 py-1 text-xs font-bold">CONCEPT DEMO</div>
+          <div class="flex aspect-[4/3] items-center justify-center rounded-[1.5rem] border border-white/10 bg-black/20">
+            <div class="text-center">
+              <i class="fa-solid fa-basketball text-8xl text-[#FDB927]"></i>
+              <div class="display mt-5 text-3xl font-bold">Purple & Gold</div>
+              <div class="mt-1 text-sm text-white/55">Replace this panel with licensed campaign photography</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 pb-8 md:px-6">
+      <div class="flex flex-wrap gap-2">
+        <a href="#tickets" class="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-semibold hover:border-white/25"><i class="fa-solid fa-ticket mr-2"></i>Tickets</a>
+        <a href="#gear" class="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-semibold hover:border-white/25"><i class="fa-solid fa-shirt mr-2"></i>Gear</a>
+        <a href="#markets" class="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-semibold hover:border-white/25"><i class="fa-solid fa-chart-line mr-2"></i>Markets</a>
+        <a href="#merch" class="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-semibold hover:border-white/25"><i class="fa-solid fa-store mr-2"></i>Merch & Deals</a>
+      </div>
+    </section>
+
+    <section id="tickets" class="mx-auto max-w-7xl px-5 py-12 md:px-6">
+      <div class="mb-6 flex items-end justify-between">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-[.24em] text-[#FDB927]">Third-party ticket links</div>
+          <h2 class="display mt-1 text-3xl font-bold">Lakers Tickets</h2>
+        </div>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        <article class="card rounded-3xl border border-white/10 bg-[#1f1633] p-6">
+          <div class="text-xs font-bold text-[#FDB927]">UPCOMING HOME GAMES</div>
+          <h3 class="mt-3 text-2xl font-bold">Browse Lakers Inventory</h3>
+          <p class="mt-2 text-sm leading-6 text-white/60">View current schedules, seat availability, and pricing directly from the ticket provider.</p>
+          <a href="https://www.tickpick.com/nba-tickets/los-angeles-lakers-tickets/" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex rounded-full bg-white px-5 py-3 text-sm font-bold text-[#0f0520] hover:bg-[#FDB927]">Open TickPick</a>
+        </article>
+        <article class="card rounded-3xl border border-white/10 bg-[#1f1633] p-6">
+          <div class="text-xs font-bold text-[#FDB927]">OFFICIAL SCHEDULE</div>
+          <h3 class="mt-3 text-2xl font-bold">Confirm Dates & Times</h3>
+          <p class="mt-2 text-sm leading-6 text-white/60">Always verify current dates, opponents, venue details, and start times before purchasing.</p>
+          <a href="https://www.nba.com/lakers/schedule" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex rounded-full border border-white/20 px-5 py-3 text-sm font-bold hover:bg-white/5">View Schedule</a>
+        </article>
+        <article class="card rounded-3xl border border-white/10 bg-[#1f1633] p-6">
+          <div class="text-xs font-bold text-[#FDB927]">FAN TIP</div>
+          <h3 class="mt-3 text-2xl font-bold">Compare Before Checkout</h3>
+          <p class="mt-2 text-sm leading-6 text-white/60">Ticket prices and fees can change quickly. Compare providers and review refund policies before completing a purchase.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="gear" class="mx-auto max-w-7xl px-5 py-12 md:px-6">
+      <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-[.24em] text-[#FDB927]">Shop concept</div>
+          <h2 class="display mt-1 text-3xl font-bold">Featured Gear</h2>
+        </div>
+        <label class="relative block w-full md:w-72">
+          <span class="sr-only">Search products</span>
+          <input id="gearSearch" type="search" placeholder="Search products..." class="w-full rounded-full border border-white/10 bg-white/5 py-3 pl-10 pr-4 text-sm outline-none placeholder:text-white/35 focus:border-[#FDB927]/50" />
+          <i class="fa-solid fa-search absolute left-4 top-3.5 text-white/35"></i>
+        </label>
+      </div>
+
+      <div id="gearGrid" class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"></div>
+    </section>
+
+    <section id="markets" class="mx-auto max-w-7xl px-5 py-12 md:px-6">
+      <div class="mb-6">
+        <div class="text-xs font-bold uppercase tracking-[.24em] text-[#FDB927]">External providers</div>
+        <h2 class="display mt-1 text-3xl font-bold">Prediction Markets</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="rounded-3xl border border-white/10 bg-[#1f1633] p-7">
+          <div class="flex items-center gap-3"><i class="fa-solid fa-chart-line text-2xl text-[#FDB927]"></i><h3 class="text-xl font-bold">Explore eligible sports markets</h3></div>
+          <p class="mt-4 text-sm leading-6 text-white/60">Availability depends on provider rules, jurisdiction, age, and event coverage. SSA does not set odds or settle contracts in this demo.</p>
+          <a href="https://kalshi.com/" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex rounded-full bg-[#FDB927] px-5 py-3 text-sm font-bold text-[#0f0520] hover:bg-amber-300">Open Kalshi</a>
+        </article>
+        <article class="rounded-3xl border border-white/10 bg-[#1f1633] p-7">
+          <div class="flex items-center gap-3"><i class="fa-solid fa-shield-halved text-2xl text-[#FDB927]"></i><h3 class="text-xl font-bold">Eligibility notice</h3></div>
+          <p class="mt-4 text-sm leading-6 text-white/60">Prediction markets involve risk and may not be available everywhere. Review all provider disclosures, fees, and contract terms before participating.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="merch" class="mx-auto max-w-7xl px-5 py-12 md:px-6">
+      <div class="mb-6 flex items-end justify-between">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-[.24em] text-[#FDB927]">Shareable fan picks</div>
+          <h2 class="display mt-1 text-3xl font-bold">Merch & Collectibles</h2>
+        </div>
+        <button id="shareButton" class="hidden rounded-full border border-white/20 px-5 py-2.5 text-sm font-bold hover:bg-white/5 md:inline-flex"><i class="fa-solid fa-share-nodes mr-2"></i>Share Portal</button>
+      </div>
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="rounded-3xl border border-white/10 bg-[#1f1633] p-6"><div class="text-sm text-white/50">Concept Collection</div><div class="mt-2 text-xl font-bold">Purple & Gold Essentials</div><p class="mt-2 text-sm text-white/60">A curated mix of hats, hoodies, jerseys, and game-day accessories.</p></div>
+        <div class="rounded-3xl border border-white/10 bg-[#1f1633] p-6"><div class="text-sm text-white/50">Collectibles</div><div class="mt-2 text-xl font-bold">Signed & Limited Items</div><p class="mt-2 text-sm text-white/60">Inventory, authentication, and pricing should be verified with the seller.</p></div>
+        <div class="rounded-3xl border border-white/10 bg-[#1f1633] p-6"><div class="text-sm text-white/50">Group Shopping</div><div class="mt-2 text-xl font-bold">Build a Shared Cart</div><p class="mt-2 text-sm text-white/60">Use SSA sharing tools to send picks to friends before purchase.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-[#0a0318]">
+    <div class="mx-auto max-w-7xl px-5 py-10 md:px-6">
+      <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <div class="text-xl font-bold">Shop Share Anywhere</div>
+          <div class="mt-1 text-sm text-white/50">A concept fan-commerce portal for demonstration and partnership discussion.</div>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://play.google.com/" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white px-5 py-3 text-sm font-bold text-[#0f0520] hover:bg-[#FDB927]"><i class="fa-brands fa-google-play mr-2"></i>Google Play</a>
+          <button id="footerShareButton" class="rounded-full border border-white/20 px-5 py-3 text-sm font-bold hover:bg-white/5"><i class="fa-solid fa-share-nodes mr-2"></i>Share</button>
+        </div>
+      </div>
+      <div class="mt-8 border-t border-white/10 pt-6 text-xs leading-5 text-white/40">
+        Concept only. This page is not an official Los Angeles Lakers, NBA, Fanatics, TickPick, Kalshi, Nike, player, or Crypto.com Arena website. Team marks, player likenesses, product images, schedules, prices, inventory, and third-party services require applicable permissions and verification. External purchases and market participation are governed by the third party’s terms, eligibility rules, and policies.
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[100] flex max-w-sm flex-col gap-2"></div>
+
+  <div id="cartModal" class="fixed inset-0 z-[90] hidden items-end justify-center bg-black/75 p-0 md:items-center md:p-5">
+    <div class="w-full rounded-t-3xl border border-white/10 bg-[#1f1633] p-6 md:max-w-md md:rounded-3xl">
+      <div class="mb-5 flex items-center justify-between">
+        <h2 class="text-2xl font-bold">Demo Cart</h2>
+        <button id="closeCart" class="text-2xl text-white/50 hover:text-white" aria-label="Close cart">×</button>
+      </div>
+      <div id="cartItems" class="max-h-80 space-y-3 overflow-auto"></div>
+      <div class="mt-5 border-t border-white/10 pt-5">
+        <div class="flex justify-between text-lg font-bold"><span>Total</span><span id="cartTotal">$0</span></div>
+        <button id="checkoutButton" class="mt-5 w-full rounded-full bg-[#FDB927] py-4 font-extrabold text-[#0f0520] hover:bg-amber-300">CONTINUE TO RETAILER</button>
+        <p class="mt-3 text-center text-[11px] leading-4 text-white/45">Demo cart only. No payment is processed on this page.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const retailerUrl = 'https://www.fanatics.com/nba/los-angeles-lakers/o-3340+z-9314547-3661279837';
+
+    const products = [
+      { id: 1, name: 'Purple City Jersey', price: 195, category: 'jersey', icon: 'fa-shirt', note: 'Concept item' },
+      { id: 2, name: 'Gold Icon Jersey', price: 229, category: 'jersey', icon: 'fa-shirt', note: 'Concept item' },
+      { id: 3, name: 'Statement Jersey', price: 179, category: 'jersey', icon: 'fa-shirt', note: 'Concept item' },
+      { id: 4, name: 'Purple Premium Hoodie', price: 129, category: 'hoodie', icon: 'fa-vest', note: 'Concept item' },
+      { id: 5, name: 'Gold Brim Snapback', price: 49, category: 'hat', icon: 'fa-hat-cowboy', note: 'Concept item' },
+      { id: 6, name: 'Association Jersey', price: 189, category: 'jersey', icon: 'fa-shirt', note: 'Concept item' }
+    ];
+
+    let cart = [];
+
+    const gearGrid = document.getElementById('gearGrid');
+    const gearSearch = document.getElementById('gearSearch');
+    const globalSearch = document.getElementById('globalSearch');
+    const cartModal = document.getElementById('cartModal');
+
+    function money(value) { return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value); }
+
+    function renderProducts(query = '') {
+      const filtered = products.filter(product => product.name.toLowerCase().includes(query.toLowerCase()));
+      gearGrid.innerHTML = filtered.map(product => `
+        <article class="card overflow-hidden rounded-3xl border border-white/10 bg-[#1f1633]" data-name="${product.name.toLowerCase()}">
+          <div class="flex aspect-square items-center justify-center bg-gradient-to-br from-[#552583] to-[#1a0f2e]">
+            <i class="fa-solid ${product.icon} text-6xl text-[#FDB927]"></i>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold leading-tight">${product.name}</h3>
+            <div class="mt-2 text-2xl font-bold text-[#FDB927]">${money(product.price)}</div>
+            <div class="mt-1 text-xs text-white/45">${product.note}</div>
+            <button onclick="addToCart(${product.id})" class="mt-4 w-full rounded-2xl bg-[#FDB927] py-3 text-sm font-bold text-[#0f0520] hover:bg-amber-300"><i class="fa-solid fa-cart-plus mr-2"></i>Add to Demo Cart</button>
+          </div>
+        </article>
+      `).join('') || '<div class="col-span-full rounded-3xl border border-white/10 bg-white/5 p-8 text-center text-white/55">No products matched your search.</div>';
+    }
+
+    function addToCart(id) {
+      const product = products.find(item => item.id === id);
+      if (!product) return;
+      cart.push(product);
+      updateCart();
+      showToast(`${product.name} added to demo cart`);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+      renderCart();
+    }
+
+    function updateCart() {
+      document.getElementById('cartCount').textContent = cart.length;
+    }
+
+    function renderCart() {
+      const cartItems = document.getElementById('cartItems');
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById('cartTotal').textContent = money(total);
+      cartItems.innerHTML = cart.length ? cart.map((item, index) => `
+        <div class="flex items-center gap-3 rounded-2xl bg-white/5 p-3">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#552583]"><i class="fa-solid ${item.icon} text-[#FDB927]"></i></div>
+          <div class="min-w-0 flex-1">
+            <div class="truncate text-sm font-semibold">${item.name}</div>
+            <div class="text-sm font-bold text-[#FDB927]">${money(item.price)}</div>
+          </div>
+          <button onclick="removeFromCart(${index})" class="p-2 text-white/40 hover:text-red-400" aria-label="Remove ${item.name}"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('') : '<div class="py-10 text-center text-white/50"><i class="fa-solid fa-cart-shopping mb-3 text-4xl text-white/20"></i><div>Your demo cart is empty.</div></div>';
+    }
+
+    function openCart() {
+      renderCart();
+      cartModal.classList.remove('hidden');
+      cartModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      cartModal.classList.add('hidden');
+      cartModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'toast rounded-2xl border border-emerald-400/20 bg-emerald-600/95 px-5 py-3 text-sm font-semibold shadow-xl';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i>${message}`;
+      document.getElementById('toastContainer').appendChild(toast);
+      setTimeout(() => toast.remove(), 2600);
+    }
+
+    async function sharePortal() {
+      const shareData = { title: 'Lakers Portal • Shop Share Anywhere', text: 'Check out this Lakers fan-commerce portal concept from Shop Share Anywhere.', url: window.location.href };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast('Portal link copied');
+        }
+      } catch (_) {}
+    }
+
+    gearSearch.addEventListener('input', event => renderProducts(event.target.value));
+    globalSearch?.addEventListener('input', event => {
+      document.getElementById('gear').scrollIntoView({ behavior: 'smooth' });
+      gearSearch.value = event.target.value;
+      renderProducts(event.target.value);
+    });
+
+    document.getElementById('cartButton').addEventListener('click', openCart);
+    document.getElementById('closeCart').addEventListener('click', closeCart);
+    document.getElementById('checkoutButton').addEventListener('click', () => {
+      if (!cart.length) return showToast('Add an item before continuing');
+      window.open(retailerUrl, '_blank', 'noopener,noreferrer');
+    });
+    document.getElementById('shareButton').addEventListener('click', sharePortal);
+    document.getElementById('footerShareButton').addEventListener('click', sharePortal);
+    cartModal.addEventListener('click', event => { if (event.target === cartModal) closeCart(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeCart(); });
+
+    renderProducts();
+    updateCart();
+  </script>
+</body>
+</html>
